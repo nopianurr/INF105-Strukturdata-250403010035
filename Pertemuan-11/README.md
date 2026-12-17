@@ -28,4 +28,4 @@ seterusnya. Karena menggunakan antrean FIFO, jalur dengan jumlah sisi lebih sedi
 Berikut merupakan hasil pengujian program Binary Search Tree
 dan AVL Tree menggunakan unittest.
 
-[Hasil Pengujian BST dan AVL](hasil_pengujian_pertemuan-11.png)
+[Hasil Pengujian](hasil_pengujian_pertemuan-11.png)

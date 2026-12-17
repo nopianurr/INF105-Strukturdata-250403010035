@@ -14,4 +14,4 @@ Sebaliknya, Red-Black Tree memiliki aturan keseimbangan yang lebih fleksibel seh
 Berikut merupakan hasil pengujian program Binary Search Tree
 dan AVL Tree menggunakan unittest.
 
-[Hasil Pengujian BST dan AVL](hasil_pengujian.png)
+[Hasil Pengujian](hasil_pengujian.png)
