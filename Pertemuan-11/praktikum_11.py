@@ -195,4 +195,4 @@ if __name__ == "__main__":
 
     print("Apakah terdapat siklus?", graf.has_cycle_undirected())
     print("Jalur terpendek Malang ke Kediri:",
-          graf.shortest_path_bfs("Malang", "Kediri"))
+            graf.shortest_path_bfs("Malang", "Kediri"))
