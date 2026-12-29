@@ -161,7 +161,16 @@ class TaskPriorityQueue:
             raise IndexError("Antrean tugas kosong!")
         priority, _, task_name = self._heap.extract_min()
         return (priority, task_name)
-            
+
+    def peek_next_patient(self):
+        """Melihat pasien paling kritis tanpa menghapus antrean."""
+        if self.is_empty():
+            raise IndexError("Antrean pasien kosong!")
+
+        priority, _, patient_name = self._heap.peek()
+
+        return priority, patient_name
+    
 if __name__ == "__main__":
 
     # Tugas 1: Pengujian MinHeap

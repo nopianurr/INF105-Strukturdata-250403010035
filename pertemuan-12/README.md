@@ -44,3 +44,50 @@ Dengan demikian, operasi insert(95) menggunakan proses Heapify Up untuk memperta
 
 ## DOKUMENTASI PENGUJIAN
 [HASIL PENGUJIAN](hasil_pengujian_pertemuan-12.png)
+
+
+
+JAWABAN STUDI KASUS
+## TAHAP 2
+1. Dalam struktur Binary Heap yang menggunakan Array 1D dengan indeks dimulai dari 0, posisi Parent dan Child dapat ditentukan menggunakan rumus:
+Parent = (i - 1) // 2
+Left Child = 2 * i + 1
+Right Child = 2 * i + 2
+
+Diketahui indeks Fajar adalah 4, sehingga perhitungannya:
+a. Parent
+(4 - 1) // 2 = 1
+Jadi, indeks Parent adalah 1.
+b. Left Child
+2 * 4 + 1 = 9
+Jadi, indeks Left Child adalah 9.
+c. Right Child
+2 * 4 + 2 = 10
+Jadi, indeks Right Child adalah 10.
+
+Dengan demikian, jika Fajar berada pada indeks 4, maka Parent berada pada indeks 1, Left Child pada indeks 9, dan Right Child pada indeks 10. Indeks 9 dan 10 merupakan posisi anak yang mungkin ditempati apabila jumlah elemen heap mencukupi.
+
+2. Pada operasi extract_min(), elemen yang berada pada indeks 0 merupakan elemen dengan prioritas tertinggi atau nilai terkecil. Setelah elemen tersebut diambil, posisi root harus diisi kembali agar struktur Complete Binary Tree tetap terjaga. Oleh karena itu, elemen paling akhir pada array dipindahkan ke indeks 0. Selanjutnya dilakukan proses Heapify Down atau Sift-Down dengan membandingkan elemen tersebut terhadap anak-anaknya hingga aturan Min-Heap kembali terpenuhi. Jika elemen root langsung dihapus dan seluruh elemen digeser ke kiri, hubungan indeks antara Parent dan Child dapat berubah sehingga struktur heap tidak lagi sesuai dengan aturan Complete Binary Tree. Selain itu, pemindahan elemen terakhir ke root lebih efisien karena tidak memerlukan pergeseran seluruh elemen. Operasi ini memiliki kompleksitas waktu O(log n), sedangkan menggeser seluruh elemen membutuhkan O(n). Dengan demikian, pemindahan elemen terakhir ke root dan dilanjutkan dengan Heapify Down merupakan cara yang lebih tepat untuk mempertahankan struktur dan sifat Min-Heap.
+
+## TAHAP 3
+1. Pada tahap ini digunakan class TaskPriorityQueue dari modul Praktikum 12 untuk membuat sistem antrean pasien IGD berdasarkan tingkat prioritas. Enam pasien dimasukkan sesuai urutan kedatangan dengan data sebagai berikut:
+
+a. Andi - Demam tinggi - priorotas 3
+b. Budi - Flu ringan - prioritas 5
+c. Citra - Serangan jantung - prioritas 1
+d. Deni - Patah tulang - prioritas 2
+e. Eka - Luka ringan - prioritas 4
+f. Fajar - Sesak nafas berat - prioritas 1
+
+Sistem menggunakan Min-Heap sehingga pasien dengan angka prioritas paling kecil akan mendapatkan pelayanan lebih dahulu. Untuk pasien dengan tingkat prioritas yang sama, digunakan variabel counter sebagai penanda urutan kedatangan. Dengan demikian, pasien yang lebih dahulu masuk akan dilayani lebih dahulu.
+
+2. Fitur peek_next_patient() ditambahkan untuk melihat pasien dengan prioritas tertinggi tanpa menghapusnya dari antrean. Pada pengujian, pasien yang ditampilkan adalah Citra dengan prioritas 1 karena merupakan pasien kritis yang datang lebih dahulu dibandingkan Fajar. Fitur ini memiliki kompleksitas waktu O(1) karena hanya membaca elemen root pada Min-Heap tanpa melakukan penghapusan maupun perubahan struktur heap.
+
+3. Berdasarkan hasil eksekusi program, urutan pelayanan pasien adalah:
+a. Citra - Serangan Jantung (Prioritas 1).
+b. Fajar - Sesak Napas Berat (Prioritas 1).
+c. Deni - Patah Tulang (Prioritas 2).
+d. Andi - Demam Tinggi (Prioritas 3).
+e. Eka - Luka Ringan (Prioritas 4).
+f. Budi - Flu Ringan (Prioritas 5).
+Hasil tersebut menunjukkan bahwa sistem berhasil mengutamakan pasien berdasarkan tingkat prioritas, bukan hanya berdasarkan urutan kedatangan.
